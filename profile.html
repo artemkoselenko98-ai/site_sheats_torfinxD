@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль пользователя - Torfcheats</title>
+    <meta name="description" content="Личный профиль пользователя Torfcheats">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="navbar-brand">Torfcheats</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="games.html">Читы</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="profile.html" class="active">Профиль</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <i class="fas fa-bars"></i>
+                    <i class="fas fa-play-circle"></i>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-menu">
+                        <img src="https://picsum.photos/seed/user123/40/40.jpg" alt="Avatar" class="user-avatar">
+                        <span class="user-name">TorfinaxD</span>
+                        <div class="user-dropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-page">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-cover">
+                    <img src="https://picsum.photos/seed/cover123/1200/300.jpg" alt="Cover" class="cover-image">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <img src="https://picsum.photos/seed/user123/150/150.jpg" alt="Avatar" class="avatar-large">
+                            <button class="avatar-change">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <div class="profile-details">
+                            <h1 class="profile-name">TorfinaxD</h1>
+                            <p class="profile-username">@torfinaxd</p>
+                            <p class="profile-bio">Разработчик читов и эксперт по Minecraft</p>
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">127</span>
+                                    <span class="stat-label">Скачиваний</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">23</span>
+                                    <span class="stat-label">Избранное</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">15</span>
+                                    <span class="stat-label">Отзывов</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn-primary" id="editProfileBtn">
+                                <i class="fas fa-edit"></i> Редактировать профиль
+                            </button>
+                            <button class="btn-secondary" id="settingsBtn">
+                                <i class="fas fa-cog"></i> Настройки
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-sidebar">
+                    <div class="sidebar-section">
+                        <h3>Навигация</h3>
+                        <nav class="profile-nav">
+                            <a href="#downloads" class="nav-item active" data-tab="downloads">
+                                <i class="fas fa-download"></i>
+                                История скачиваний
+                            </a>
+                            <a href="#favorites" class="nav-item" data-tab="favorites">
+                                <i class="fas fa-heart"></i>
+                                Избранное
+                            </a>
+                            <a href="#reviews" class="nav-item" data-tab="reviews">
+                                <i class="fas fa-star"></i>
+                                Мои отзывы
+                            </a>
+                            <a href="#activity" class="nav-item" data-tab="activity">
+                                <i class="fas fa-chart-line"></i>
+                                Активность
+                            </a>
+                            <a href="#achievements" class="nav-item" data-tab="achievements">
+                                <i class="fas fa-trophy"></i>
+                                Достижения
+                            </a>
+                        </nav>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Быстрые действия</h3>
+                        <div class="quick-actions">
+                            <button class="quick-action-btn" id="clearHistoryBtn">
+                                <i class="fas fa-trash"></i>
+                                Очистить историю
+                            </button>
+                            <button class="quick-action-btn" id="exportDataBtn">
+                                <i class="fas fa-download"></i>
+                                Экспорт данных
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-main">
+                    <div class="tab-content active" id="downloads-tab">
+                        <div class="section-header">
+                            <h2>История скачиваний</h2>
+                            <div class="section-actions">
+                                <select class="filter-select" id="downloadFilter">
+                                    <option value="all">Все время</option>
+                                    <option value="today">Сегодня</option>
+                                    <option value="week">Неделя</option>
+                                    <option value="month">Месяц</option>
+                                </select>
+                                <button class="btn-secondary" id="clearDownloadsBtn">
+                                    <i class="fas fa-trash"></i> Очистить
+                                </button>
+                            </div>
+                        </div>
+                        <div class="downloads-list" id="downloadsList">
+                            <!-- Downloads will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="favorites-tab">
+                        <div class="section-header">
+                            <h2>Избранные читы</h2>
+                            <div class="section-actions">
+                                <button class="btn-secondary" id="clearFavoritesBtn">
+                                    <i class="fas fa-trash"></i> Очистить
+                                </button>
+                            </div>
+                        </div>
+                        <div class="favorites-grid" id="favoritesGrid">
+                            <!-- Favorites will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="reviews-tab">
+                        <div class="section-header">
+                            <h2>Мои отзывы</h2>
+                        </div>
+                        <div class="reviews-list" id="reviewsList">
+                            <!-- Reviews will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="activity-tab">
+                        <div class="section-header">
+                            <h2>Активность</h2>
+                        </div>
+                        <div class="activity-chart">
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                        <div class="activity-stats">
+                            <div class="activity-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value">7</span>
+                                    <span class="stat-desc">дней подряд</span>
+                                </div>
+                            </div>
+                            <div class="activity-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value">142</span>
+                                    <span class="stat-desc">часов всего</span>
+                                </div>
+                            </div>
+                            <div class="activity-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-level-up-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value">15</span>
+                                    <span class="stat-desc">уровень</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="achievements-tab">
+                        <div class="section-header">
+                            <h2>Достижения</h2>
+                        </div>
+                        <div class="achievements-grid" id="achievementsGrid">
+                            <!-- Achievements will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Редактировать профиль</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm">
+                    <div class="form-group">
+                        <label for="editName">Имя</label>
+                        <input type="text" id="editName" value="TorfinaxD" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editUsername">Имя пользователя</label>
+                        <input type="text" id="editUsername" value="@torfinaxd" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBio">О себе</label>
+                        <textarea id="editBio" rows="3">Разработчик читов и эксперт по Minecraft</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" value="torfinaxd@example.com">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelEditBtn">Отмена</button>
+                <button class="btn-primary" id="saveProfileBtn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Torfcheats. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

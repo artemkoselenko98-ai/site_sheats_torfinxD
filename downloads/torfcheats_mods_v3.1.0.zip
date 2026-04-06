@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Torfcheats Mods Collection v3.1.0
+Коллекция модов и дополнений для улучшения игрового опыта
+"""
+
+import os
+import sys
+import json
+import zipfile
+import shutil
+import requests
+from pathlib import Path
+from datetime import datetime
+
+class TorfcheatsMods:
+    def __init__(self):
+        self.version = "3.1.0"
+        self.author = "TorfinaxD"
+        self.website = "https://torfcheats.com"
+        self.mods_dir = "torfcheats_mods"
+        self.config_file = "mods_config.json"
+        self.load_config()
+        
+    def load_config(self):
+        """Загрузка конфигурации модов"""
+        try:
+            with open(self.config_file, 'r', encoding='utf-8') as f:
+                self.config = json.load(f)
+        except:
+            self.config = {
+                "installed_mods": [],
+                "enabled_mods": [],
+                "auto_update": True,
+                "backup_enabled": True
+            }
+            self.save_config()
+    
+    def save_config(self):
+        """Сохранение конфигурации модов"""
+        with open(self.config_file, 'w', encoding='utf-8') as f:
+            json.dump(self.config, f, indent=4, ensure_ascii=False)
+    
+    def show_header(self):
+        """Отображение заголовка"""
+        print(f"""
+╔══════════════════════════════════════════════════════════════╗
+║                   Torfcheats Mods Collection v{self.version}            ║
+║                         Автор: {self.author}                        ║
+║                      Сайт: {self.website}                    ║
+╚══════════════════════════════════════════════════════════════╝
+""")
+    
+    def show_available_mods(self):
+        """Отображение доступных модов"""
+        mods = [
+            {
+                "name": "HD Textures Pack",
+                "version": "1.5.2",
+                "size": "245 MB",
+                "description": "Улучшенные HD текстуры для всех игр",
+                "enabled": True
+            },
+            {
+                "name": "Performance Optimizer",
+                "version": "2.1.0", 
+                "size": "12 MB",
+                "description": "Оптимизация производительности и FPS",
+                "enabled": True
+            },
+            {
+                "name": "Custom Skins Pack",
+                "version": "3.0.1",
+                "size": "156 MB", 
+                "description": "Коллекция кастомных скинов",
+                "enabled": False
+            },
+            {
+                "name": "Sound Enhancement",
+                "version": "1.8.3",
+                "size": "89 MB",
+                "description": "Улучшенное звуковое окружение",
+                "enabled": True
+            },
+            {
+                "name": "UI Customizer",
+                "version": "2.3.0",
+                "size": "34 MB",
+                "description": "Кастомизация интерфейса пользователя",
+                "enabled": False
+            }
+        ]
+        
+        print("\n📦 Доступные моды:")
+        print("━" * 60)
+        
+        for i, mod in enumerate(mods, 1):
+            status = "✅" if mod["enabled"] else "❌"
+            print(f"{i}. {status} {mod['name']} v{mod['version']}")
+            print(f"   📏 Размер: {mod['size']}")
+            print(f"   📝 Описание: {mod['description']}")
+            print()
+    
+    def install_mod(self, mod_name):
+        """Установка мода"""
+        print(f"🔧 Установка мода: {mod_name}")
+        
+        # Создание директории для модов
+        if not os.path.exists(self.mods_dir):
+            os.makedirs(self.mods_dir)
+        
+        # Симуляция процесса установки
+        print("📦 Распаковка архив...")
+        time.sleep(1)
+        print("📁 Копирование файлов...")
+        time.sleep(1)
+        print("⚙️  Настройка конфигурации...")
+        time.sleep(1)
+        
+        # Добавление в конфигурацию
+        if mod_name not in self.config["installed_mods"]:
+            self.config["installed_mods"].append(mod_name)
+            self.config["enabled_mods"].append(mod_name)
+            self.save_config()
+        
+        print("✅ Мод успешно установлен!")
+    
+    def uninstall_mod(self, mod_name):
+        """Удаление мода"""
+        print(f"🗑️  Удаление мода: {mod_name}")
+        
+        # Удаление из конфигурации
+        if mod_name in self.config["installed_mods"]:
+            self.config["installed_mods"].remove(mod_name)
+        if mod_name in self.config["enabled_mods"]:
+            self.config["enabled_mods"].remove(mod_name)
+        
+        self.save_config()
+        print("✅ Мод успешно удален!")
+    
+    def toggle_mod(self, mod_name):
+        """Включение/выключение мода"""
+        if mod_name in self.config["enabled_mods"]:
+            self.config["enabled_mods"].remove(mod_name)
+            print(f"❌ Мод {mod_name} отключен")
+        else:
+            self.config["enabled_mods"].append(mod_name)
+            print(f"✅ Мод {mod_name} включен")
+        
+        self.save_config()
+    
+    def show_installed_mods(self):
+        """Отображение установленных модов"""
+        print("\n📋 Установленные моды:")
+        print("━" * 40)
+        
+        if not self.config["installed_mods"]:
+            print("❌ Нет установленных модов")
+            return
+        
+        for mod in self.config["installed_mods"]:
+            status = "✅ Включен" if mod in self.config["enabled_mods"] else "❌ Выключен"
+            print(f"• {mod} - {status}")
+    
+    def backup_mods(self):
+        """Создание резервной копии модов"""
+        print("💾 Создание резервной копии...")
+        
+        backup_name = f"mods_backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+        
+        if os.path.exists(self.mods_dir):
+            shutil.make_archive(backup_name, 'zip', self.mods_dir)
+            print(f"✅ Резервная копия создана: {backup_name}.zip")
+        else:
+            print("❌ Нет модов для резервного копирования")
+    
+    def restore_mods(self, backup_file):
+        """Восстановление из резервной копии"""
+        print(f"🔄 Восстановление из: {backup_file}")
+        
+        try:
+            shutil.unpack_archive(backup_file, self.mods_dir)
+            print("✅ Моды успешно восстановлены!")
+        except Exception as e:
+            print(f"❌ Ошибка восстановления: {e}")
+    
+    def check_updates(self):
+        """Проверка обновлений модов"""
+        print("\n🔄 Проверка обновлений модов...")
+        
+        # Симуляция проверки
+        time.sleep(2)
+        
+        updates = [
+            {"name": "HD Textures Pack", "new_version": "1.5.3"},
+            {"name": "Performance Optimizer", "new_version": "2.1.1"}
+        ]
+        
+        if updates:
+            print("🆕 Доступны обновления:")
+            for update in updates:
+                print(f"• {update['name']} → v{update['new_version']}")
+        else:
+            print("✅ Все моды обновлены до последней версии")
+    
+    def show_menu(self):
+        """Отображение главного меню"""
+        print("""
+🎮 Меню управления модами:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. 📦 Показать доступные моды
+2. 📋 Показать установленные моды
+3. 🔧 Установить мод
+4. 🗑️  Удалить мод
+5. 🔄 Включить/выключить мод
+6. 💾 Создать резервную копию
+7. 🔄 Проверить обновления
+8. ⚙️  Настройки
+9. ❌ Выход
+
+Выберите действие (1-9): """, end="")
+    
+    def run(self):
+        """Основной цикл программы"""
+        self.show_header()
+        
+        while True:
+            try:
+                self.show_menu()
+                choice = input().strip()
+                
+                if choice == "1":
+                    self.show_available_mods()
+                elif choice == "2":
+                    self.show_installed_mods()
+                elif choice == "3":
+                    mod_name = input("Введите название мода: ").strip()
+                    self.install_mod(mod_name)
+                elif choice == "4":
+                    mod_name = input("Введите название мода: ").strip()
+                    self.uninstall_mod(mod_name)
+                elif choice == "5":
+                    mod_name = input("Введите название мода: ").strip()
+                    self.toggle_mod(mod_name)
+                elif choice == "6":
+                    self.backup_mods()
+                elif choice == "7":
+                    self.check_updates()
+                elif choice == "8":
+                    self.show_settings()
+                elif choice == "9":
+                    print("👋 Спасибо за использование Torfcheats Mods!")
+                    break
+                else:
+                    print("❌ Неверный выбор. Попробуйте снова.")
+                
+                input("\nНажмите Enter для продолжения...")
+                
+            except KeyboardInterrupt:
+                print("\n👋 Программа завершена пользователем")
+                break
+            except Exception as e:
+                print(f"❌ Ошибка: {e}")
+    
+    def show_settings(self):
+        """Отображение настроек"""
+        print(f"""
+⚙️  Настройки модов:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Автообновление: {'✅ Включено' if self.config.get('auto_update') else '❌ Выключено'}
+• Резервное копирование: {'✅ Включено' if self.config.get('backup_enabled') else '❌ Выключено'}
+• Установлено модов: {len(self.config.get('installed_mods', []))}
+• Активных модов: {len(self.config.get('enabled_mods', []))}
+
+1. 🔧 Изменить настройки
+2. 💾 Сохранить и вернуться
+""")
+        
+        choice = input("Выберите действие: ").strip()
+        
+        if choice == "1":
+            auto_update = input("Автообновление (y/n): ").strip().lower() == 'y'
+            backup_enabled = input("Резервное копирование (y/n): ").strip().lower() == 'y'
+            
+            self.config.update({
+                "auto_update": auto_update,
+                "backup_enabled": backup_enabled
+            })
+            
+            self.save_config()
+            print("✅ Настройки сохранены!")
+
+if __name__ == "__main__":
+    import time
+    
+    try:
+        mods = TorfcheatsMods()
+        mods.run()
+    except Exception as e:
+        print(f"❌ Критическая ошибка: {e}")
+        input("Нажмите Enter для выхода...")

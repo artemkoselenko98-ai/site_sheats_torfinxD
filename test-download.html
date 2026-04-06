@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тест скачивания файлов</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .file-list { margin: 20px 0; }
+        .file-item { padding: 10px; margin: 5px 0; background: #f0f0f0; border-radius: 5px; }
+        .download-btn { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .download-btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Тест скачивания файлов</h1>
+    <p>Эта страница проверяет, доступны ли файлы для скачивания:</p>
+    
+    <div class="file-list">
+        <div class="file-item">
+            <strong>📄 torfcheats_universal_v2.4.1.exe</strong>
+            <a href="./downloads/torfcheats_universal_v2.4.1.exe" download class="download-btn">Скачать</a>
+        </div>
+        
+        <div class="file-item">
+            <strong>📦 torfcheats_mods_v3.1.0.zip</strong>
+            <a href="./downloads/torfcheats_mods_v3.1.0.zip" download class="download-btn">Скачать</a>
+        </div>
+        
+        <div class="file-item">
+            <strong>📁 Cheatline_1.21.8_Fabric.zip.7z</strong>
+            <a href="./downloads/Cheatline_1.21.8_Fabric.zip.7z" download class="download-btn">Скачать</a>
+        </div>
+    </div>
+    
+    <h2>📋 Инструкции:</h2>
+    <ol>
+        <li>Попробуйте скачать каждый файл напрямую с этой страницы</li>
+        <li>Если скачивание работает, значит файлы доступны</li>
+        <li>Если не работает - проблема в путях или правах доступа</li>
+        <li>Откройте консоль (F12) для просмотра ошибок</li>
+    </ol>
+    
+    <script>
+        // Проверка доступности файлов
+        const files = [
+            'torfcheats_universal_v2.4.1.exe',
+            'torfcheats_mods_v3.1.0.zip',
+            'Cheatline_1.21.8_Fabric.zip.7z'
+        ];
+        
+        files.forEach(file => {
+            fetch(`./downloads/${file}`, { method: 'HEAD' })
+                .then(response => {
+                    console.log(`✅ ${file}: ${response.status}`);
+                })
+                .catch(error => {
+                    console.error(`❌ ${file}: ${error.message}`);
+                });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог - Torfcheats</title>
+    <meta name="description" content="Новости, туториалы и обзоры универсальных читов от Torfcheats">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="navbar-brand">Torfcheats</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="games.html">Читы</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="blog.html" class="active">Блог</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <i class="fas fa-bars"></i>
+                    <i class="fas fa-play-circle"></i>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <a href="profile.html" class="profile-link">
+                        <img src="https://picsum.photos/seed/user123/32/32.jpg" alt="Profile" class="profile-avatar-small">
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="blog-section">
+        <div class="container">
+            <div class="blog-header">
+                <h1>Блог Torfcheats</h1>
+                <p>Новости, туториалы и полезные советы по использованию универсальных читов</p>
+                
+                <div class="blog-categories">
+                    <button class="category-btn active" data-category="all">Все статьи</button>
+                    <button class="category-btn" data-category="news">Новости</button>
+                    <button class="category-btn" data-category="tutorials">Туториалы</button>
+                    <button class="category-btn" data-category="reviews">Обзоры</button>
+                    <button class="category-btn" data-category="guides">Гайды</button>
+                </div>
+            </div>
+
+            <div class="blog-content">
+                <div class="blog-main">
+                    <div class="featured-post">
+                        <article class="post-card featured">
+                            <div class="post-image">
+                                <img src="https://picsum.photos/seed/featured1/800/400.jpg" alt="Featured post">
+                                <div class="post-overlay">
+                                    <span class="post-category">Новости</span>
+                                    <span class="post-featured">ИЗБРАННОЕ</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <div class="post-meta">
+                                    <span class="post-date">15 декабря 2024</span>
+                                    <span class="post-author">TorfinaxD</span>
+                                    <span class="post-read-time">5 мин чтения</span>
+                                </div>
+                                <h2>Новая версия универсальных читов - Обновление уже доступно!</h2>
+                                <p>Мы рады сообщить, что все наши читы полностью совместимы с последними версиями популярных игр. Добавлены новые функции и улучшена производительность...</p>
+                                <div class="post-tags">
+                                    <span class="tag">Обновление</span>
+                                    <span class="tag">Универсальные читы</span>
+                                    <span class="tag">Новые функции</span>
+                                </div>
+                                <a href="#" class="read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="posts-grid" id="postsGrid">
+                        <!-- Posts will be populated by JavaScript -->
+                    </div>
+
+                    <div class="load-more-container">
+                        <button class="btn-secondary" id="loadMoreBtn">Загрузить еще статьи</button>
+                    </div>
+                </div>
+
+                <div class="blog-sidebar">
+                    <div class="sidebar-widget">
+                        <h3>Популярные статьи</h3>
+                        <div class="popular-posts">
+                            <div class="popular-post">
+                                <img src="https://picsum.photos/seed/pop1/60/60.jpg" alt="Popular post">
+                                <div class="popular-post-content">
+                                    <h4>Как использовать Aimbot безопасно</h4>
+                                    <span class="popular-post-date">10 декабря 2024</span>
+                                </div>
+                            </div>
+                            <div class="popular-post">
+                                <img src="https://picsum.photos/seed/pop2/60/60.jpg" alt="Popular post">
+                                <div class="popular-post-content">
+                                    <h4>Топ 10 функций наших читов</h4>
+                                    <span class="popular-post-date">8 декабря 2024</span>
+                                </div>
+                            </div>
+                            <div class="popular-post">
+                                <img src="https://picsum.photos/seed/pop3/60/60.jpg" alt="Popular post">
+                                <div class="popular-post-content">
+                                    <h4>Гайд по настройке X-Ray</h4>
+                                    <span class="popular-post-date">5 декабря 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3>Категории</h3>
+                        <div class="category-list">
+                            <a href="#" class="category-item">
+                                <span>Новости</span>
+                                <span class="category-count">24</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <span>Туториалы</span>
+                                <span class="category-count">18</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <span>Обзоры</span>
+                                <span class="category-count">12</span>
+                            </a>
+                            <a href="#" class="category-item">
+                                <span>Гайды</span>
+                                <span class="category-count">15</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h3>Теги</h3>
+                        <div class="tag-cloud">
+                            <span class="tag-cloud-item">Minecraft</span>
+                            <span class="tag-cloud-item">Aimbot</span>
+                            <span class="tag-cloud-item">X-Ray</span>
+                            <span class="tag-cloud-item">Flight</span>
+                            <span class="tag-cloud-item">KillAura</span>
+                            <span class="tag-cloud-item">Безопасность</span>
+                            <span class="tag-cloud-item">Настройки</span>
+                            <span class="tag-cloud-item">Обновления</span>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget newsletter-widget">
+                        <h3>Подписка на новости</h3>
+                        <p>Получайте последние новости и обновления первыми</p>
+                        <form class="newsletter-form" id="newsletterForm">
+                            <input type="email" placeholder="Ваш email" required>
+                            <button type="submit" class="btn-primary">Подписаться</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Article Modal -->
+    <div class="article-modal" id="articleModal">
+        <div class="article-overlay"></div>
+        <div class="article-content">
+            <div class="article-header">
+                <button class="article-close">&times;</button>
+                <div class="article-actions">
+                    <button class="article-action" title="Поделиться">
+                        <i class="fas fa-share"></i>
+                    </button>
+                    <button class="article-action" title="В избранное">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="article-body" id="articleBody">
+                <!-- Article content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Torfcheats. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="blog.js"></script>
+</body>
+</html>

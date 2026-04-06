@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Читы и Ресурс-паки - Torfcheats</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="navbar-brand">Torfcheats</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="games.html">Читы</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <i class="fas fa-bars"></i>
+                    <i class="fas fa-play-circle"></i>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="view-downloads-btn" title="История загрузок">
+                        <i class="fas fa-download"></i>
+                        <span class="download-count">0</span>
+                    </button>
+                    <a href="profile.html" class="profile-link">
+                        <img src="https://picsum.photos/seed/user123/32/32.jpg" alt="Profile" class="profile-avatar-small">
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="games-section">
+        <div class="container">
+            <div class="section-header">
+                <h1>Универсальные читы и моды для игр</h1>
+                <p>Выберите что вам нужно: читы или моды для популярных игр</p>
+                
+                <!-- Enhanced Search -->
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Поиск читов, функций, описаний..." id="searchInput" autocomplete="off">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                        <div class="search-suggestions" id="searchSuggestions"></div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Filters -->
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label>Категория:</label>
+                        <select id="categoryFilter">
+                            <option value="all">Все категории</option>
+                            <option value="cheats">Универсальные читы</option>
+                            <option value="mods">Моды и дополнения</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Версия игры:</label>
+                        <select id="versionFilter">
+                            <option value="all">Все версии</option>
+                            <option value="latest">Последние версии</option>
+                            <option value="legacy">Старые версии</option>
+                            <option value="beta">Бета версии</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Сортировка:</label>
+                        <select id="sortFilter">
+                            <option value="popular">Популярные</option>
+                            <option value="newest">Новые</option>
+                            <option value="name">По названию</option>
+                            <option value="rating">По рейтингу</option>
+                            <option value="version">По версии</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-tags">
+                        <span class="filter-tag" data-tag="aim">Aim</span>
+                        <span class="filter-tag" data-tag="wallhack">Wallhack</span>
+                        <span class="filter-tag" data-tag="esp">ESP</span>
+                        <span class="filter-tag" data-tag="speed">Speed</span>
+                        <span class="filter-tag" data-tag="triggerbot">TriggerBot</span>
+                        <span class="filter-tag" data-tag="radar">Radar</span>
+                        <span class="filter-tag" data-tag="mods">Моды</span>
+                        <span class="filter-tag" data-tag="skins">Скины</span>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button class="clear-filters" id="clearFilters">Сбросить фильтры</button>
+                        <button class="config-btn" id="configBtn">
+                            <i class="fas fa-cog"></i> Конфигуратор
+                        </button>
+                        <a href="download.html" class="btn-primary" style="text-decoration: none; margin-left: 10px;">
+                            <i class="fas fa-download"></i> Все файлы
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card" data-game="cheats">
+                    <div class="game-image">
+                        <div class="video-preview" data-video="demo1">
+                            <img src="https://via.placeholder.com/300x200/8a2be2/ffffff?text=Универсальные+Читы" alt="Универсальные читы">
+                            <div class="video-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <span class="video-duration">2:45</span>
+                            </div>
+                        </div>
+                        <div class="game-overlay">
+                            <span class="game-status">АКТИВНО</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-header">
+                            <h3>Универсальные читы</h3>
+                            <div class="game-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-text">4.5 (2.3k)</span>
+                            </div>
+                        </div>
+                        <p>Полный набор бесплатных функций для выживания и творческого режима</p>
+                        
+                        <div class="game-versions">
+                            <span class="version-badge">1.8.x</span>
+                            <span class="version-badge">1.12.x</span>
+                            <span class="version-badge">1.16.x</span>
+                            <span class="version-badge">1.19.x</span>
+                            <span class="version-badge">1.20.x</span>
+                        </div>
+                        
+                        <div class="game-stats">
+                            <div class="stat">
+                                <i class="fas fa-download"></i>
+                                <span>15.2k</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-heart"></i>
+                                <span>892</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-comment"></i>
+                                <span>156</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-code-branch"></i>
+                                <span>v2.4.1</span>
+                            </div>
+                        </div>
+                        
+                        <div class="game-features">
+                            <span class="feature">Aim</span>
+                            <span class="feature">Wallhack</span>
+                            <span class="feature">ESP</span>
+                            <span class="feature">Speed</span>
+                            <span class="feature">TriggerBot</span>
+                            <span class="feature">Radar</span>
+                        </div>
+                        
+                        <div class="game-actions">
+                            <button class="btn-game">Скачать бесплатно</button>
+                            <button class="btn-config" title="Настроить читы">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                            <button class="btn-favorite" title="Добавить в избранное">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="btn-review" title="Оставить отзыв">
+                                <i class="fas fa-star"></i>
+                            </button>
+                            <button class="compare-btn" title="Добавить к сравнению">
+                                <i class="fas fa-balance-scale"></i> Сравнить
+                            </button>
+                        </div>
+                        
+                        <div class="game-reviews">
+                            <div class="reviews-summary">
+                                <div class="rating-breakdown">
+                                    <div class="rating-row">
+                                        <span class="rating-label">5</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 75%"></div>
+                                        </div>
+                                        <span class="rating-count">75%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">4</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 15%"></div>
+                                        </div>
+                                        <span class="rating-count">15%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">3</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 7%"></div>
+                                        </div>
+                                        <span class="rating-count">7%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">2</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 2%"></div>
+                                        </div>
+                                        <span class="rating-count">2%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">1</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 1%"></div>
+                                        </div>
+                                        <span class="rating-count">1%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-card" data-game="resourcepacks">
+                    <div class="game-image">
+                        <div class="video-preview" data-video="demo2">
+                            <img src="https://via.placeholder.com/300x200/8a2be2/ffffff?text=Моды+и+Дополнения" alt="Моды и дополнения">
+                            <div class="video-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <span class="video-duration">1:30</span>
+                            </div>
+                        </div>
+                        <div class="game-overlay">
+                            <span class="game-status">АКТИВНО</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-header">
+                            <h3>Моды и дополнения</h3>
+                            <div class="game-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-text">5.0 (1.8k)</span>
+                            </div>
+                        </div>
+                        <p>Улучшенная графика и дополнительные функции для лучшего игрового опыта</p>
+                        
+                        <div class="game-versions">
+                            <span class="version-badge">Latest</span>
+                            <span class="version-badge">Legacy</span>
+                            <span class="version-badge">Beta</span>
+                            <span class="version-badge">Classic</span>
+                            <span class="version-badge">Pro</span>
+                        </div>
+                        
+                        <div class="game-stats">
+                            <div class="stat">
+                                <i class="fas fa-download"></i>
+                                <span>12.7k</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-heart"></i>
+                                <span>1.2k</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-comment"></i>
+                                <span>234</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-code-branch"></i>
+                                <span>v3.1.0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="game-features">
+                            <span class="feature">HD текстуры</span>
+                            <span class="feature">Улучшенная графика</span>
+                            <span class="feature">Дополнительные функции</span>
+                            <span class="feature">Оптимизация</span>
+                            <span class="feature">Кастомизация</span>
+                            <span class="feature">Плагины</span>
+                        </div>
+                        
+                        <div class="game-actions">
+                            <button class="btn-game">Скачать бесплатно</button>
+                            <button class="btn-config" title="Настроить моды">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                            <button class="btn-favorite" title="Добавить в избранное">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="btn-review" title="Оставить отзыв">
+                                <i class="fas fa-star"></i>
+                            </button>
+                            <button class="compare-btn" title="Добавить к сравнению">
+                                <i class="fas fa-balance-scale"></i> Сравнить
+                            </button>
+                        </div>
+                        
+                        <div class="game-reviews">
+                            <div class="reviews-summary">
+                                <div class="rating-breakdown">
+                                    <div class="rating-row">
+                                        <span class="rating-label">5</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 85%"></div>
+                                        </div>
+                                        <span class="rating-count">85%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">4</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 10%"></div>
+                                        </div>
+                                        <span class="rating-count">10%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">3</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 3%"></div>
+                                        </div>
+                                        <span class="rating-count">3%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">2</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 1%"></div>
+                                        </div>
+                                        <span class="rating-count">1%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">1</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 1%"></div>
+                                        </div>
+                                        <span class="rating-count">1%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-card" data-game="cheatline">
+                    <div class="game-image">
+                        <div class="video-preview" data-video="demo3">
+                            <img src="https://via.placeholder.com/300x200/8a2be2/ffffff?text=Cheatline+1.21.8" alt="Cheatline 1.21.8">
+                            <div class="video-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <span class="video-duration">3:15</span>
+                            </div>
+                        </div>
+                        <div class="game-overlay">
+                            <span class="game-status">АКТИВНО</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-header">
+                            <h3>Cheatline 1.21.8</h3>
+                            <div class="game-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-text">4.7 (3.1k)</span>
+                            </div>
+                        </div>
+                        <p>Мощный чит для Minecraft 1.21.8 с поддержкой Fabric. Включает все необходимые функции для комфортной игры.</p>
+                        
+                        <div class="game-versions">
+                            <span class="version-badge">1.21.8</span>
+                            <span class="version-badge">Fabric</span>
+                            <span class="version-badge">Latest</span>
+                            <span class="version-badge">Premium</span>
+                        </div>
+                        
+                        <div class="game-stats">
+                            <div class="stat">
+                                <i class="fas fa-download"></i>
+                                <span>18.5k</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-heart"></i>
+                                <span>1.5k</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-comment"></i>
+                                <span>287</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-code-branch"></i>
+                                <span>v1.21.8</span>
+                            </div>
+                        </div>
+                        
+                        <div class="game-features">
+                            <span class="feature">Aimbot</span>
+                            <span class="feature">KillAura</span>
+                            <span class="feature">Flight</span>
+                            <span class="feature">X-Ray</span>
+                            <span class="feature">Speed</span>
+                            <span class="feature">NoFall</span>
+                        </div>
+                        
+                        <div class="game-actions">
+                            <button class="btn-game">Скачать бесплатно</button>
+                            <button class="btn-config" title="Настроить читы">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                            <button class="btn-favorite" title="Добавить в избранное">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="btn-review" title="Оставить отзыв">
+                                <i class="fas fa-star"></i>
+                            </button>
+                            <button class="compare-btn" title="Добавить к сравнению">
+                                <i class="fas fa-balance-scale"></i> Сравнить
+                            </button>
+                        </div>
+                        
+                        <div class="game-reviews">
+                            <div class="reviews-summary">
+                                <div class="rating-breakdown">
+                                    <div class="rating-row">
+                                        <span class="rating-label">5</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 82%"></div>
+                                        </div>
+                                        <span class="rating-count">82%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">4</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 12%"></div>
+                                        </div>
+                                        <span class="rating-count">12%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">3</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 4%"></div>
+                                        </div>
+                                        <span class="rating-count">4%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">2</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 1%"></div>
+                                        </div>
+                                        <span class="rating-count">1%</span>
+                                    </div>
+                                    <div class="rating-row">
+                                        <span class="rating-label">1</span>
+                                        <div class="rating-bar">
+                                            <div class="rating-fill" style="width: 1%"></div>
+                                        </div>
+                                        <span class="rating-count">1%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Video Player Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-overlay"></div>
+        <div class="video-content">
+            <div class="video-header">
+                <h3 id="videoTitle">Видео превью</h3>
+                <button class="video-close">&times;</button>
+            </div>
+            <div class="video-player">
+                <video id="videoPlayer" controls>
+                    <source src="" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+            </div>
+            <div class="video-info">
+                <div class="video-stats">
+                    <span class="video-stat">
+                        <i class="fas fa-eye"></i> <span id="videoViews">1.2k</span> просмотров
+                    </span>
+                    <span class="video-stat">
+                        <i class="fas fa-heart"></i> <span id="videoLikes">45</span> лайков
+                    </span>
+                </div>
+                <div class="video-description">
+                    <p id="videoDescription">Демонстрация работы читов и ресурс-паков для Minecraft</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div class="review-modal" id="reviewModal">
+        <div class="review-overlay">
+            <div class="review-content">
+                <div class="review-header">
+                    <h3>Оставить отзыв</h3>
+                    <button class="review-close">&times;</button>
+                </div>
+                <div class="review-body">
+                    <div class="rating-input">
+                        <label>Ваша оценка:</label>
+                        <div class="star-rating" id="starRating">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <div class="review-form">
+                        <label for="reviewTitle">Заголовок отзыва:</label>
+                        <input type="text" id="reviewTitle" placeholder="Краткое описание вашего мнения">
+                        
+                        <label for="reviewText">Текст отзыва:</label>
+                        <textarea id="reviewText" rows="5" placeholder="Поделитесь вашим опытом использования..."></textarea>
+                        
+                        <div class="review-tags">
+                            <label>Теги:</label>
+                            <div class="tag-options">
+                                <label class="tag-option">
+                                    <input type="checkbox" value="stable">
+                                    <span>Стабильность</span>
+                                </label>
+                                <label class="tag-option">
+                                    <input type="checkbox" value="features">
+                                    <span>Функциональность</span>
+                                </label>
+                                <label class="tag-option">
+                                    <input type="checkbox" value="performance">
+                                    <span>Производительность</span>
+                                </label>
+                                <label class="tag-option">
+                                    <input type="checkbox" value="support">
+                                    <span>Поддержка</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-footer">
+                    <button class="btn-secondary" id="cancelReviewBtn">Отмена</button>
+                    <button class="btn-primary" id="submitReviewBtn">Отправить отзыв</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuration Modal -->
+    <div class="config-modal" id="configModal">
+        <div class="config-overlay">
+            <div class="config-content">
+                <div class="config-header">
+                    <h3>Конфигуратор читов</h3>
+                    <button class="config-close" id="configClose">&times;</button>
+                </div>
+                
+                <div class="config-body">
+                    <div class="config-section">
+                        <h4>Выберите версию Minecraft</h4>
+                        <div class="version-selector">
+                            <label><input type="radio" name="version" value="1.8" checked> 1.8.x</label>
+                            <label><input type="radio" name="version" value="1.12"> 1.12.x</label>
+                            <label><input type="radio" name="version" value="1.16"> 1.16.x</label>
+                            <label><input type="radio" name="version" value="1.19"> 1.19.x</label>
+                            <label><input type="radio" name="version" value="1.20"> 1.20.x</label>
+                        </div>
+                    </div>
+                    
+                    <div class="config-section">
+                        <h4>Выберите функции</h4>
+                        <div class="function-grid">
+                            <div class="function-item">
+                                <label class="function-toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="function-name">Aimbot</span>
+                                </label>
+                                <div class="function-settings">
+                                    <label>Скорость: <input type="range" min="1" max="10" value="5"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="function-item">
+                                <label class="function-toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="function-name">Flight</span>
+                                </label>
+                                <div class="function-settings">
+                                    <label>Скорость: <input type="range" min="1" max="20" value="10"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="function-item">
+                                <label class="function-toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="function-name">X-Ray</span>
+                                </label>
+                                <div class="function-settings">
+                                    <label>Радиус: <input type="range" min="10" max="100" value="50"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="function-item">
+                                <label class="function-toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="function-name">Speed</span>
+                                </label>
+                                <div class="function-settings">
+                                    <label>Ускорение: <input type="range" min="1" max="5" value="2"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="function-item">
+                                <label class="function-toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="function-name">KillAura</span>
+                                </label>
+                                <div class="function-settings">
+                                    <label>Дальность: <input type="range" min="3" max="10" value="6"></label>
+                                </div>
+                            </div>
+                            
+                            <div class="function-item">
+                                <label class="function-toggle">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                    <span class="function-name">NoFall</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="config-section">
+                        <h4>Дополнительные настройки</h4>
+                        <div class="extra-settings">
+                            <label>
+                                <input type="checkbox" checked>
+                                <span>Автообновление</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" checked>
+                                <span>Защита от детекта</span>
+                            </label>
+                            <label>
+                                <input type="checkbox">
+                                <span>Тихий режим</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="config-footer">
+                    <button class="btn-secondary" id="resetConfig">Сбросить</button>
+                    <button class="btn-primary" id="generateConfig">Сгенерировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+    </main>
+
+    <!-- View Comparison Button -->
+    <button class="view-comparison-btn" style="display: none;">
+        <i class="fas fa-balance-scale"></i> Сравнить (0)
+    </button>
+
+    <!-- Support Chat Toggle -->
+    <button class="support-chat-toggle" title="Поддержка">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Torfcheats. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Sitemap: https://torfcheats.com/sitemap.xml
+
+# Block common bot paths
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /*?*

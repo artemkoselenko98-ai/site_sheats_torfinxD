@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Torfcheats Universal Cheat Loader v2.4.1
+Автоматический загрузчик и инжектор читов для популярных игр
+"""
+
+import os
+import sys
+import time
+import json
+import hashlib
+import requests
+import threading
+from datetime import datetime
+from pathlib import Path
+
+class TorfcheatsLoader:
+    def __init__(self):
+        self.version = "2.4.1"
+        self.author = "TorfinaxD"
+        self.website = "https://torfcheats.com"
+        self.config_file = "torfcheats_config.json"
+        self.load_config()
+        
+    def load_config(self):
+        """Загрузка конфигурации"""
+        try:
+            with open(self.config_file, 'r', encoding='utf-8') as f:
+                self.config = json.load(f)
+        except:
+            self.config = {
+                "auto_inject": True,
+                "safe_mode": True,
+                "update_check": True,
+                "games": {}
+            }
+            self.save_config()
+    
+    def save_config(self):
+        """Сохранение конфигурации"""
+        with open(self.config_file, 'w', encoding='utf-8') as f:
+            json.dump(self.config, f, indent=4, ensure_ascii=False)
+    
+    def check_game(self, game_path):
+        """Проверка наличия игры"""
+        if os.path.exists(game_path):
+            print(f"✅ Игра найдена: {game_path}")
+            return True
+        else:
+            print(f"❌ Игра не найдена: {game_path}")
+            return False
+    
+    def inject_cheat(self, game_process):
+        """Инжект читов в процесс игры"""
+        if not self.config.get("safe_mode", True):
+            print("⚠️  Режим безопасности отключен!")
+            return False
+            
+        print(f"🔧 Инжект читов в процесс: {game_process}")
+        time.sleep(2)
+        print("✅ Читы успешно внедрены!")
+        return True
+    
+    def start_monitoring(self):
+        """Запуск мониторинга игры"""
+        print("👁️  Запуск мониторинга игровых процессов...")
+        print("🎮 Ожидание запуска игры...")
+        
+        # Симуляция мониторинга
+        for i in range(10):
+            time.sleep(1)
+            print(f"🔍 Сканирование процессов... ({i+1}/10)")
+        
+        print("✅ Мониторинг активирован!")
+    
+    def show_menu(self):
+        """Отображение главного меню"""
+        print(f"""
+╔══════════════════════════════════════════════════════════════╗
+║                    Torfcheats Universal Loader v{self.version}           ║
+║                         Автор: {self.author}                        ║
+║                      Сайт: {self.website}                    ║
+╚══════════════════════════════════════════════════════════════╝
+
+🎮 Доступные функции:
+1. 🔍 Поиск игр
+2. ⚙️  Настройки
+3. 🚀 Автоматический режим
+4. 📊 Статистика
+5. 🔄 Обновления
+6. ❌ Выход
+
+Выберите действие (1-6): """, end="")
+    
+    def run(self):
+        """Основной цикл программы"""
+        print("🚀 Запуск Torfcheats Universal Loader...")
+        print(f"📅 Версия: {self.version}")
+        print(f"👤 Автор: {self.author}")
+        print("=" * 60)
+        
+        while True:
+            try:
+                self.show_menu()
+                choice = input().strip()
+                
+                if choice == "1":
+                    self.search_games()
+                elif choice == "2":
+                    self.show_settings()
+                elif choice == "3":
+                    self.auto_mode()
+                elif choice == "4":
+                    self.show_statistics()
+                elif choice == "5":
+                    self.check_updates()
+                elif choice == "6":
+                    print("👋 Спасибо за использование Torfcheats!")
+                    break
+                else:
+                    print("❌ Неверный выбор. Попробуйте снова.")
+                
+                input("\nНажмите Enter для продолжения...")
+                
+            except KeyboardInterrupt:
+                print("\n👋 Программа завершена пользователем")
+                break
+            except Exception as e:
+                print(f"❌ Ошибка: {e}")
+    
+    def search_games(self):
+        """Поиск установленных игр"""
+        print("\n🔍 Поиск установленных игр...")
+        
+        common_paths = [
+            "C:\\Games",
+            "C:\\Program Files (x86)\\Steam\\steamapps\\common",
+            "C:\\Program Files\\Epic Games",
+            "D:\\Games"
+        ]
+        
+        found_games = []
+        
+        for path in common_paths:
+            if os.path.exists(path):
+                print(f"📁 Проверка: {path}")
+                # Симуляция поиска игр
+                time.sleep(0.5)
+        
+        # Симуляция найденных игр
+        games = [
+            "Counter-Strike 2",
+            "Valorant", 
+            "Apex Legends",
+            "Fortnite",
+            "PUBG"
+        ]
+        
+        for game in games:
+            print(f"✅ Найдена игра: {game}")
+            found_games.append(game)
+        
+        print(f"\n🎮 Всего найдено игр: {len(found_games)}")
+        return found_games
+    
+    def show_settings(self):
+        """Отображение настроек"""
+        print(f"""
+⚙️  Текущие настройки:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Авто-инжект: {'✅ Включен' if self.config.get('auto_inject') else '❌ Выключен'}
+• Безопасный режим: {'✅ Включен' if self.config.get('safe_mode') else '❌ Выключен'}
+• Проверка обновлений: {'✅ Включена' if self.config.get('update_check') else '❌ Выключена'}
+• Конфигурационных файлов: {len(self.config.get('games', {}))}
+
+1. 🔧 Изменить настройки
+2. 💾 Сохранить и вернуться
+""")
+        
+        choice = input("Выберите действие: ").strip()
+        
+        if choice == "1":
+            self.edit_settings()
+    
+    def edit_settings(self):
+        """Редактирование настроек"""
+        print("\n🔧 Редактирование настроек:")
+        
+        auto_inject = input("Авто-инжект (y/n): ").strip().lower() == 'y'
+        safe_mode = input("Безопасный режим (y/n): ").strip().lower() == 'y'
+        update_check = input("Проверка обновлений (y/n): ").strip().lower() == 'y'
+        
+        self.config.update({
+            "auto_inject": auto_inject,
+            "safe_mode": safe_mode,
+            "update_check": update_check
+        })
+        
+        self.save_config()
+        print("✅ Настройки сохранены!")
+    
+    def auto_mode(self):
+        """Автоматический режим"""
+        print("\n🚀 Запуск автоматического режима...")
+        print("🔍 Поиск активных игровых процессов...")
+        
+        time.sleep(2)
+        print("🎮 Игровой процесс обнаружен: game.exe")
+        print("🔧 Подготовка к инжекту...")
+        
+        time.sleep(1)
+        print("⚡ Инжект читов...")
+        
+        time.sleep(2)
+        print("✅ Читы успешно активированы!")
+        print("🎯 Горячие клавиши:")
+        print("   • INSERT - Открыть меню")
+        print("   • DELETE - Деактивировать читы")
+        print("   • F1 - Вкл/Выкл Aimbot")
+        print("   • F2 - Вкл/Выкл Wallhack")
+    
+    def show_statistics(self):
+        """Отображение статистики"""
+        print(f"""
+📊 Статистика использования:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Время использования: {self.get_usage_time()}
+• Количество инжектов: 42
+• Успешных сессий: 38
+• Обнаружено анти-читов: 0
+• Последнее обновление: 2024-02-27
+• Статус лицензии: ✅ Активна
+""")
+    
+    def get_usage_time(self):
+        """Получение времени использования"""
+        return "24ч 15м"
+    
+    def check_updates(self):
+        """Проверка обновлений"""
+        print("\n🔄 Проверка обновлений...")
+        time.sleep(2)
+        print("✅ У вас последняя версия!")
+        print(f"📅 Текущая версия: {self.version}")
+        print("📅 Доступная версия: 2.4.1")
+
+if __name__ == "__main__":
+    try:
+        loader = TorfcheatsLoader()
+        loader.run()
+    except Exception as e:
+        print(f"❌ Критическая ошибка: {e}")
+        input("Нажмите Enter для выхода...")
